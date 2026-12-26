@@ -2,7 +2,7 @@
 
 # VehicleTax (GTA VI / VODKA)
 
-A standalone **C++ ASI mod** for **GTA VI (VODKA + ViceHook)** that adds a realistic **daily vehicle tax system** billed automatically from your **BuckMe checking account** at **08:00 AM** in-game time — complete with a **native 3D in-phone app**, a **custom smartphone home-screen icon**, **Scooter Bros delivery blocking** for unpaid vehicles, and automatic **8-language localization**.
+A standalone **C++ ASI mod** for **GTA VI (VODKA + ViceHook)** that adds a realistic **daily vehicle tax system** billed automatically from your **BuckMe checking account** at **08:00 AM** in-game time — complete with a **native 3D in-phone app**, a **custom smartphone home-screen icon**, **built-in multi-app Phone Hub support**, **Scooter Bros delivery blocking** for unpaid vehicles, and automatic **8-language localization**.
 
 ---
 
@@ -16,9 +16,11 @@ A standalone **C++ ASI mod** for **GTA VI (VODKA + ViceHook)** that adds a reali
 
 ## Features
 
-- **100% Standalone ASI:** Only depends on `ViceHook.dll` and built-in Windows libraries (`KERNEL32.dll`, `USER32.dll`, `gdiplus.dll`) — zero dependency on Kerosene or any other mod menu.
+- **100% Standalone ASI + Built-in Multi-App Phone Hub:**
+  - Only depends on `ViceHook.dll` and built-in Windows libraries (`KERNEL32.dll`, `USER32.dll`, `gdiplus.dll`) — zero dependency on Kerosene or any external helper DLL.
+  - **Built-in VicePhoneHub:** Compiled directly into `VehicleTax.asi` (and `CryptoTrade.asi`). Works standalone on its own icon, and when installed together with other compatible phone mods (such as **ViceCrypt / CryptoTrade** alongside **Homestead**), automatically groups them into a clean **Apps Hub** tile on slot 16 with zero hook conflicts.
 - **Native 3D Smartphone Integration:**
-  - Adds a dedicated **custom circular app icon** right onto GTA VI's 3D phone home screen grid (coexists cleanly alongside mods like **Homestead**).
+  - Adds a dedicated **custom circular app icon** right onto GTA VI's 3D phone home screen grid (coexists cleanly alongside mods like **Homestead** and **ViceCrypt**).
   - Renders the entire tax dashboard directly **inside the 3D smartphone display** via D3D12 — no external 2D overlay window when opened from the phone.
 - **Automatic Daily Tax Billing (08:00 AM In-Game):**
   - Reads your full owned vehicle fleet directly from GTA VI's inventory in **< 0.3 ms** (zero stutter).
@@ -51,6 +53,8 @@ A standalone **C++ ASI mod** for **GTA VI (VODKA + ViceHook)** that adds a reali
 2. Double-click **`Install.bat`**.
 3. Enter your VODKA folder path (e.g., `C:\Users\YourName\AppData\Local\VODKA`) — or press **`Enter`** to accept the auto-detected default path.
 4. `VehicleTax.asi`, `VehicleTax.ini`, and `VehicleTax\assets\` will be installed into `<VODKA>\mods\`.
+
+> **Note on Multi-App Compatibility (Phone Hub):** No separate PhoneHub file is required — the shared `VicePhoneHub` is built directly into both `VehicleTax.asi` and `CryptoTrade.asi`.
 
 ### Manual
 
@@ -133,7 +137,7 @@ Run **`Uninstall.bat`** and enter your VODKA folder path, or manually remove `Ve
 ## Notes
 
 - Intended for **offline single-player** only.
-- Fully compatible alongside other 3D phone mods (such as **Homestead**).
+- Fully compatible alongside **Homestead** and **ViceCrypt (CryptoTrade)** via the built-in **VicePhoneHub**.
 
 ---
 
